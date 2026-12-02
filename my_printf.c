@@ -3,12 +3,11 @@
 #include <stdint.h>
 #include <unistd.h>
 
-static int print_char(char c)
+int print_char(char c)
 {
     return write(1, &c, 1) == 1;
 }
-
-static int print_string(const char *str)
+int print_string(const char *str)
 {
     int count = 0;
 
@@ -21,7 +20,7 @@ static int print_string(const char *str)
     return count;
 }
 
-static int print_number(unsigned long long n, unsigned int base)
+int print_number(unsigned long long n, unsigned int base)
 {
     int count = 0;
 
@@ -31,7 +30,7 @@ static int print_number(unsigned long long n, unsigned int base)
     return count;
 }
 
-static int print_signed(int value)
+int print_signed(int value)
 {
     long long n = value;
     int count = 0;
@@ -44,7 +43,7 @@ static int print_signed(int value)
     return count;
 }
 
-static int handle_specifier(char c, va_list *args)
+int handle_specifier(char c, va_list *args)
 {
     switch (c) {
     case 'd':
